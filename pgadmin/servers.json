@@ -1,11 +1,11 @@
 {
   "Servers": {
     "1": {
-      "Name": "mope (local)",
+      "Name": "copaterceirao (local)",
       "Group": "Servers",
       "Host": "db",
       "Port": 5432,
-      "MaintenanceDB": "mope",
+      "MaintenanceDB": "copaterceirao",
       "Username": "root",
       "SSLMode": "prefer"
     }

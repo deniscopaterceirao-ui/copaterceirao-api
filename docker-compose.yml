@@ -1,4 +1,6 @@
-version: "3.5"
+# nome fixo do projeto: os volumes ficam copaterceirao_pg_data etc.,
+# não importa o nome da pasta de onde o compose é rodado
+name: copaterceirao
 
 services:
   db:
@@ -9,7 +11,7 @@ services:
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: root
-      POSTGRES_DB: mope
+      POSTGRES_DB: copaterceirao
     ports:
       - "5432:5432"
     volumes:
@@ -39,6 +41,8 @@ services:
       MINIO_ROOT_USER: admin
       MINIO_ROOT_PASSWORD: password123
       MINIO_CONSOLE_PORT_NUMBER: 9001
+      # bucket usado pela API (BUCKET_AWS no .env), criado ao subir
+      MINIO_DEFAULT_BUCKETS: copaterceirao
     ports:
       - "9000:9000"
       - "9001:9001"

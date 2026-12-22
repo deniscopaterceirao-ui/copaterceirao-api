@@ -1,7 +1,7 @@
 {
 	"info": {
 		"_postman_id": "81fff2f6-a4d9-4d81-bce6-82e3d1359427",
-		"name": "mope",
+		"name": "copaterceirao",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -29,9 +29,9 @@
 							}
 						},
 						"url": {
-							"raw": "{{url_mope}}/org",
+							"raw": "{{url_copaterceirao}}/org",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"org"
@@ -61,9 +61,9 @@
 							}
 						},
 						"url": {
-							"raw": "{{url_mope}}/org/1",
+							"raw": "{{url_copaterceirao}}/org/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"org",
@@ -85,9 +85,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/org/1",
+							"raw": "{{url_copaterceirao}}/org/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"org",
@@ -109,9 +109,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/org",
+							"raw": "{{url_copaterceirao}}/org",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"org"
@@ -132,9 +132,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/org/1",
+							"raw": "{{url_copaterceirao}}/org/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"org",
@@ -170,9 +170,9 @@
 							}
 						},
 						"url": {
-							"raw": "{{url_mope}}/team/1",
+							"raw": "{{url_copaterceirao}}/team/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"team",
@@ -194,9 +194,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/team/1",
+							"raw": "{{url_copaterceirao}}/team/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"team",
@@ -218,9 +218,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/team",
+							"raw": "{{url_copaterceirao}}/team",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"team"
@@ -241,9 +241,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/team/1",
+							"raw": "{{url_copaterceirao}}/team/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"team",
@@ -285,9 +285,9 @@
 							}
 						},
 						"url": {
-							"raw": "{{url_mope}}/auth/login",
+							"raw": "{{url_copaterceirao}}/auth/login",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"auth",
@@ -317,9 +317,9 @@
 							}
 						},
 						"url": {
-							"raw": "{{url_mope}}/user",
+							"raw": "{{url_copaterceirao}}/user",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"user"
@@ -343,9 +343,9 @@
 							}
 						},
 						"url": {
-							"raw": "{{url_mope}}/user/1",
+							"raw": "{{url_copaterceirao}}/user/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"user",
@@ -367,9 +367,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/user/1",
+							"raw": "{{url_copaterceirao}}/user/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"user",
@@ -391,9 +391,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/user",
+							"raw": "{{url_copaterceirao}}/user",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"user"
@@ -408,9 +408,9 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{url_mope}}/user/1",
+							"raw": "{{url_copaterceirao}}/user/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"user",
@@ -446,9 +446,9 @@
 							}
 						},
 						"url": {
-							"raw": "{{url_mope}}/team",
+							"raw": "{{url_copaterceirao}}/team",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"team"
@@ -478,9 +478,9 @@
 							}
 						},
 						"url": {
-							"raw": "{{url_mope}}/team/1",
+							"raw": "{{url_copaterceirao}}/team/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"team",
@@ -502,9 +502,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/team/1",
+							"raw": "{{url_copaterceirao}}/team/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"team",
@@ -526,9 +526,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/team",
+							"raw": "{{url_copaterceirao}}/team",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"team"
@@ -549,9 +549,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{url_mope}}/team/1",
+							"raw": "{{url_copaterceirao}}/team/1",
 							"host": [
-								"{{url_mope}}"
+								"{{url_copaterceirao}}"
 							],
 							"path": [
 								"team",

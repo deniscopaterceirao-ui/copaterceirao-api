@@ -7,7 +7,7 @@
  * Para começar do zero: npm run db:reset && npm run seed
  *
  * Uso: npm run seed
- * Requer DATABASE_URL no .env (ex: postgres://root:root@localhost:5432/mope)
+ * Requer DATABASE_URL no .env (ex: postgres://root:root@localhost:5432/copaterceirao)
  */
 require('dotenv').config();
 const { Client } = require('pg');
@@ -53,7 +53,7 @@ const categories = [
 // Cada championship referencia uma category pelo `name` acima.
 const championships = [
   {
-    name: 'Copa Mopes 2026',
+    name: 'Copa Terceirão 2026',
     categoryName: 'Adulto Masculino',
     gamePerKeys: 1,
     payedIntegration: false,
@@ -68,13 +68,13 @@ const championships = [
   },
 ];
 
-const adminUser = { name: 'Admin', login: 'admin', email: 'admin@mope.local', role: 'admin' };
+const adminUser = { name: 'Admin', login: 'admin', email: 'admin@copaterceirao.local', role: 'admin' };
 
 // `slug` monta os logins: coach_<slug> e player_<slug>_<n>.
 // Cada team entra no championship indicado pelo `name`.
 const teams = [
-  { name: 'Leões', slug: 'leoes', sex: 'M', city: 'Campinas', championshipName: 'Copa Mopes 2026' },
-  { name: 'Falcões', slug: 'falcoes', sex: 'M', city: 'Valinhos', championshipName: 'Copa Mopes 2026' },
+  { name: 'Leões', slug: 'leoes', sex: 'M', city: 'Campinas', championshipName: 'Copa Terceirão 2026' },
+  { name: 'Falcões', slug: 'falcoes', sex: 'M', city: 'Valinhos', championshipName: 'Copa Terceirão 2026' },
   { name: 'Tubarões', slug: 'tubaroes', sex: 'M', city: 'Sumaré', championshipName: 'Torneio de Base 2026' },
   { name: 'Panteras', slug: 'panteras', sex: 'M', city: 'Hortolândia', championshipName: 'Torneio de Base 2026' },
 ];
@@ -206,7 +206,7 @@ async function upsertCoach(client, team, teamId, passwordHash) {
   const login = `coach_${team.slug}`;
   const { id: userId, created } = await upsertUser(
     client,
-    { name: `Técnico ${team.name}`, login, email: `${login}@mope.local`, role: 'coach' },
+    { name: `Técnico ${team.name}`, login, email: `${login}@copaterceirao.local`, role: 'coach' },
     passwordHash,
   );
   await client.query(
@@ -222,7 +222,7 @@ async function upsertPlayer(client, team, teamIndex, teamId, n, passwordHash) {
   const name = playerName(teamIndex, n);
   const { id: userId, created } = await upsertUser(
     client,
-    { name, login, email: `${login}@mope.local`, role: 'player' },
+    { name, login, email: `${login}@copaterceirao.local`, role: 'player' },
     passwordHash,
   );
 
