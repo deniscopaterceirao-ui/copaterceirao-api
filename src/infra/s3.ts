@@ -1,16 +1,24 @@
 import { S3 } from 'aws-sdk';
 import configEnv from '../config';
 
-const isLocal = process.env.NODE_ENV === 'development';
+const endpointPadrao = process.env.NODE_ENV === 'development' ? 'http://localhost:9000' : undefined;
 
-export default new S3({
-  accessKeyId: configEnv.aws.userKey,
-  secretAccessKey: configEnv.aws.userSecret,
-  region: configEnv.aws.region,
+function clienteS3(endpoint?: string): S3 {
+  return new S3({
+    accessKeyId: configEnv.aws.userKey,
+    secretAccessKey: configEnv.aws.userSecret,
+    region: configEnv.aws.region,
 
-  ...(isLocal && {
-    endpoint: 'http://localhost:9000',
-    s3ForcePathStyle: true,
-    sslEnabled: false,
-  }),
-});
+    ...(endpoint && {
+      endpoint,
+      s3ForcePathStyle: true,
+      sslEnabled: endpoint.startsWith('https://'),
+    }),
+  });
+}
+
+const publicEndpoint = process.env.S3_ENDPOINT || endpointPadrao;
+
+export const s3Interno = clienteS3(process.env.S3_ENDPOINT_INTERNO || publicEndpoint);
+
+export default clienteS3(publicEndpoint);

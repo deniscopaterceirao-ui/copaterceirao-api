@@ -1,0 +1,84 @@
+name: copaterceirao-api
+
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST_DB_COPATERCEIRAO: db
+      PORT_DB_COPATERCEIRAO: 5432
+      DATABASE_URL: postgres://${USER_DB_COPATERCEIRAO:?defina no .env}:${PASSWORD_DB_COPATERCEIRAO:?defina no .env}@db:5432/${DATABASE_DB_COPATERCEIRAO:?defina no .env}
+      S3_ENDPOINT: ${S3_ENDPOINT:?defina S3_ENDPOINT no .env com o endereço público do MinIO}
+      S3_ENDPOINT_INTERNO: http://minio:9000
+      USER_KEY_AWS: ${USER_KEY_AWS}
+      USER_SECRET_AWS: ${USER_SECRET_AWS}
+      BUCKET_AWS: ${BUCKET_AWS}
+      USER_DB_COPATERCEIRAO: ${USER_DB_COPATERCEIRAO}
+      PASSWORD_DB_COPATERCEIRAO: ${PASSWORD_DB_COPATERCEIRAO}
+      DATABASE_DB_COPATERCEIRAO: ${DATABASE_DB_COPATERCEIRAO}
+      TZ: America/Sao_Paulo
+    networks: [interna, copaterceirao]
+
+  db:
+    image: postgres:19
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${USER_DB_COPATERCEIRAO}
+      POSTGRES_PASSWORD: ${PASSWORD_DB_COPATERCEIRAO}
+      POSTGRES_DB: ${DATABASE_DB_COPATERCEIRAO}
+    volumes:
+      - pg_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [interna]
+
+  minio:
+    image: bitnamilegacy/minio:latest
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${USER_KEY_AWS:?defina no .env}
+      MINIO_ROOT_PASSWORD: ${USER_SECRET_AWS:?defina no .env (8+ caracteres)}
+      MINIO_CONSOLE_PORT_NUMBER: 9001
+      MINIO_DEFAULT_BUCKETS: ${BUCKET_AWS:?defina no .env}
+    ports:
+      - "${MINIO_PORTA:-47193}:9000"
+      - "${PAINEIS_IP:-127.0.0.1}:${MINIO_CONSOLE_PORTA:-47191}:9001"
+    volumes:
+      - minio_data:/bitnami/minio/data
+    networks: [interna]
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@admin.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_SENHA:?defina PGADMIN_SENHA no .env}
+    ports:
+      - "${PAINEIS_IP:-127.0.0.1}:${PGADMIN_PORTA:-47192}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - db
+    networks: [interna]
+
+networks:
+  interna:
+  copaterceirao:
+    name: ${REDE_COPA:-copaterceirao}
+
+volumes:
+  pg_data:
+  minio_data:
+  pgadmin_data:

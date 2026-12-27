@@ -4,7 +4,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import config from 'src/config';
-import s3 from 'src/infra/s3';
+import s3, { s3Interno } from 'src/infra/s3';
 
 // prefixos que o cadastro público pode usar sem estar logado
 const ANONYMOUS_UPLOAD_PREFIXES = ['user/profile/', 'user/document/'];
@@ -64,7 +64,7 @@ export class FileService {
   async remove(fileName: string): Promise<any> {
     try {
       console.log(fileName);
-      s3.deleteObject(
+      s3Interno.deleteObject(
         { Bucket: config.aws.bucket, Key: fileName },
         (err, data) => {
           if (err) throw new Error(err.message);
