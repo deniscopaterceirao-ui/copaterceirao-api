@@ -8,6 +8,7 @@ import {
   OneToMany,
   ManyToOne,
   ManyToMany,
+  CreateDateColumn,
 } from 'typeorm';
 import { Sumula } from 'src/modules/sumula/entities/Sumula.entity';
 import { ChampionshipKeys } from './ChampionshipKeys.entity';
@@ -17,6 +18,9 @@ import { Org } from 'src/modules/org/Org.entity';
 export class Championship {
   @PrimaryGeneratedColumn()
   id: number;
+
+  @CreateDateColumn({ type: 'timestamptz', nullable: true, select: false })
+  createdAt?: Date;
 
   @Column()
   name: string;
@@ -48,11 +52,9 @@ export class Championship {
   @Column({ nullable: true })
   categoryId: number;
 
-  // quantos times passam (se classificam) de cada chave para o mata-mata
   @Column({ default: 0 })
   gamePerKeys: number;
 
-  // quantas chaves (grupos) o campeonato tera na fase de grupos
   @Column({ default: 0 })
   keyNumber: number;
 

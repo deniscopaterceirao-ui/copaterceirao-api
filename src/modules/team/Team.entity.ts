@@ -11,6 +11,7 @@ import {
   ManyToOne,
   JoinTable,
   ManyToMany,
+  CreateDateColumn,
 } from 'typeorm';
 import { CategoryGame } from '../categoryGame/CategoryGame.entity';
 
@@ -18,6 +19,9 @@ import { CategoryGame } from '../categoryGame/CategoryGame.entity';
 export class Team {
   @PrimaryGeneratedColumn()
   id?: number;
+
+  @CreateDateColumn({ type: 'timestamptz', nullable: true, select: false })
+  createdAt?: Date;
 
   @Column()
   name: string;

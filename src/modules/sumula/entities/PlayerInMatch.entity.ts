@@ -8,12 +8,16 @@ import {
   ManyToOne,
   Column,
   OneToMany,
+  CreateDateColumn,
 } from 'typeorm';
 
 @Entity()
 export class PlayerInMatch {
   @PrimaryGeneratedColumn()
   id: number;
+
+  @CreateDateColumn({ type: 'timestamptz', nullable: true, select: false })
+  createdAt?: Date;
 
   @ManyToOne(() => Sumula, { onDelete: 'CASCADE' })
   sumula: Sumula;

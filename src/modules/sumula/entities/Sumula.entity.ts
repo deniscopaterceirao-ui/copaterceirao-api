@@ -10,6 +10,7 @@ import {
   ManyToOne,
   Column,
   OneToMany,
+  CreateDateColumn,
 } from 'typeorm';
 import { ChampionshipKeys } from 'src/modules/championship/entities/ChampionshipKeys.entity';
 
@@ -17,6 +18,9 @@ import { ChampionshipKeys } from 'src/modules/championship/entities/Championship
 export class Sumula {
   @PrimaryGeneratedColumn()
   id?: number;
+
+  @CreateDateColumn({ type: 'timestamptz', nullable: true, select: false })
+  createdAt?: Date;
 
   @ManyToMany(() => Team)
   @JoinTable()

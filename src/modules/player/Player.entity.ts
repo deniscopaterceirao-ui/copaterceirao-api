@@ -9,12 +9,16 @@ import {
   JoinColumn,
   OneToMany,
   ManyToMany,
+  CreateDateColumn,
 } from 'typeorm';
 
 @Entity()
 export class Player {
   @PrimaryGeneratedColumn()
   id?: number;
+
+  @CreateDateColumn({ type: 'timestamptz', nullable: true, select: false })
+  createdAt?: Date;
 
   @Column()
   name: string;

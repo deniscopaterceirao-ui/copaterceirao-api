@@ -1,12 +1,21 @@
 import { Team } from 'src/modules/team/Team.entity';
 import { Sumula } from 'src/modules/sumula/entities/Sumula.entity';
 import { PlayerInMatch } from 'src/modules/sumula/entities/PlayerInMatch.entity';
-import { Entity, PrimaryGeneratedColumn, ManyToOne, Column } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  ManyToOne,
+  Column,
+  CreateDateColumn,
+} from 'typeorm';
 
 @Entity()
 export class StatusGame {
   @PrimaryGeneratedColumn()
   id?: number;
+
+  @CreateDateColumn({ type: 'timestamptz', nullable: true, select: false })
+  createdAt?: Date;
 
   @ManyToOne(() => PlayerInMatch, { onDelete: 'CASCADE' })
   playerInMatch?: PlayerInMatch;

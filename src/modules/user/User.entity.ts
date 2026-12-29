@@ -8,6 +8,7 @@ import {
   ManyToOne,
   OneToMany,
   OneToOne,
+  CreateDateColumn,
 } from 'typeorm';
 import { Championship } from 'src/modules/championship/entities/Championship.entity';
 
@@ -15,6 +16,9 @@ import { Championship } from 'src/modules/championship/entities/Championship.ent
 export class User {
   @PrimaryGeneratedColumn()
   id?: number;
+
+  @CreateDateColumn({ type: 'timestamptz', nullable: true, select: false })
+  createdAt?: Date;
 
   @Column()
   name: string;
