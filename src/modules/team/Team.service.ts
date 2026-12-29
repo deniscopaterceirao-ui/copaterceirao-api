@@ -68,7 +68,7 @@ export class TeamService {
   async findAll(where?: any): Promise<Team[]> {
     return this.teamRepository.find({
       where,
-      relations: ['championships', 'orgs'],
+      relations: ['championships', 'orgs', 'category'],
     });
   }
 

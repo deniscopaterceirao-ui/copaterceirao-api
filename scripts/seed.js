@@ -1,23 +1,10 @@
 /* eslint-disable */
-/**
- * Seed manual: cadastra categorias, campeonatos, 1 admin, 4 coachs,
- * 4 times e 44 jogadores (11 por time).
- *
- * Pode rodar mais de uma vez: o que já existe (pelo nome ou login) não é duplicado.
- * Para começar do zero: npm run db:reset && npm run seed
- *
- * Uso: npm run seed
- * Requer DATABASE_URL no .env (ex: postgres://root:root@localhost:5432/copaterceirao)
- */
 require('dotenv').config();
 const { Client } = require('pg');
 const bcrypt = require('bcrypt');
 
-// ---------------------------------------------------------------------------
-// Dados para cadastrar (edite manualmente aqui)
-// ---------------------------------------------------------------------------
 const ADMIN_PASSWORD = 'root';
-const DEFAULT_PASSWORD = '123456'; // coachs e jogadores
+const DEFAULT_PASSWORD = '123456';
 const PLAYERS_PER_TEAM = 11;
 
 const categories = [
@@ -50,33 +37,34 @@ const categories = [
   },
 ];
 
-// Cada championship referencia uma category pelo `name` acima.
-const championships = [
-  {
-    name: 'Copa Terceirão 2026',
-    categoryName: 'Adulto Masculino',
-    gamePerKeys: 1,
-    payedIntegration: false,
-    started: false,
-  },
-  {
-    name: 'Torneio de Base 2026',
-    categoryName: 'Sub-15 Masculino',
-    gamePerKeys: 1,
-    payedIntegration: false,
-    started: false,
-  },
-];
+const championship = {
+  name: 'Copa Terceirão 2026',
+  categoryName: 'Adulto Masculino',
+  keyNumber: 4,
+  gamePerKeys: 2,
+  payedIntegration: false,
+  started: false,
+};
 
 const adminUser = { name: 'Admin', login: 'admin', email: 'admin@copaterceirao.local', role: 'admin' };
 
-// `slug` monta os logins: coach_<slug> e player_<slug>_<n>.
-// Cada team entra no championship indicado pelo `name`.
 const teams = [
-  { name: 'Leões', slug: 'leoes', sex: 'M', city: 'Campinas', championshipName: 'Copa Terceirão 2026' },
-  { name: 'Falcões', slug: 'falcoes', sex: 'M', city: 'Valinhos', championshipName: 'Copa Terceirão 2026' },
-  { name: 'Tubarões', slug: 'tubaroes', sex: 'M', city: 'Sumaré', championshipName: 'Torneio de Base 2026' },
-  { name: 'Panteras', slug: 'panteras', sex: 'M', city: 'Hortolândia', championshipName: 'Torneio de Base 2026' },
+  { name: 'Leões', slug: 'leoes', sex: 'M', city: 'Campinas' },
+  { name: 'Falcões', slug: 'falcoes', sex: 'M', city: 'Valinhos' },
+  { name: 'Tubarões', slug: 'tubaroes', sex: 'M', city: 'Sumaré' },
+  { name: 'Panteras', slug: 'panteras', sex: 'M', city: 'Hortolândia' },
+  { name: 'Águias', slug: 'aguias', sex: 'M', city: 'Araras' },
+  { name: 'Lobos', slug: 'lobos', sex: 'M', city: 'Limeira' },
+  { name: 'Touros', slug: 'touros', sex: 'M', city: 'Americana' },
+  { name: 'Serpentes', slug: 'serpentes', sex: 'M', city: 'Piracicaba' },
+  { name: 'Tigres', slug: 'tigres', sex: 'M', city: 'Rio Claro' },
+  { name: 'Gaviões', slug: 'gavioes', sex: 'M', city: 'Leme' },
+  { name: 'Dragões', slug: 'dragoes', sex: 'M', city: 'Indaiatuba' },
+  { name: 'Búfalos', slug: 'bufalos', sex: 'M', city: 'Paulínia' },
+  { name: 'Corujas', slug: 'corujas', sex: 'M', city: 'Vinhedo' },
+  { name: 'Onças', slug: 'oncas', sex: 'M', city: 'Jundiaí' },
+  { name: 'Javalis', slug: 'javalis', sex: 'M', city: 'Mogi Mirim' },
+  { name: 'Escorpiões', slug: 'escorpioes', sex: 'M', city: 'Santa Bárbara d\'Oeste' },
 ];
 
 const FIRST_NAMES = [
@@ -90,13 +78,13 @@ const LAST_NAMES = [
   'Barbosa', 'Ribeiro', 'Carvalho', 'Nunes', 'Moraes', 'Cardoso', 'Teixeira',
 ];
 
-// Nome fixo por posição, para a seed dar sempre o mesmo resultado.
 function playerName(teamIndex, n) {
-  const i = teamIndex * PLAYERS_PER_TEAM + n;
-  return `${FIRST_NAMES[i % FIRST_NAMES.length]} ${LAST_NAMES[(i * 7) % LAST_NAMES.length]}`;
+  const position = teamIndex * PLAYERS_PER_TEAM + n;
+  const round = Math.floor(position / FIRST_NAMES.length);
+  const firstName = FIRST_NAMES[position % FIRST_NAMES.length];
+  const lastName = LAST_NAMES[(position * 7 + round) % LAST_NAMES.length];
+  return `${firstName} ${lastName}`;
 }
-
-// ---------------------------------------------------------------------------
 
 async function upsertCategory(client, category) {
   const existing = await client.query(
@@ -140,12 +128,13 @@ async function upsertChampionship(client, championship, categoryId) {
 
   const inserted = await client.query(
     `INSERT INTO championship
-       ("name", "categoryId", "gamePerKeys", "payedIntegration", "started")
-     VALUES ($1, $2, $3, $4, $5)
+       ("name", "categoryId", "keyNumber", "gamePerKeys", "payedIntegration", "started")
+     VALUES ($1, $2, $3, $4, $5, $6)
      RETURNING id`,
     [
       championship.name,
       categoryId,
+      championship.keyNumber,
       championship.gamePerKeys,
       championship.payedIntegration,
       championship.started,
@@ -155,7 +144,6 @@ async function upsertChampionship(client, championship, categoryId) {
   return inserted.rows[0].id;
 }
 
-// Retorna { id, created }.
 async function upsertUser(client, user, passwordHash) {
   const existing = await client.query(
     'SELECT id FROM "user" WHERE login = $1 LIMIT 1',
@@ -216,7 +204,6 @@ async function upsertCoach(client, team, teamId, passwordHash) {
   console.log(`    coach "${login}" ${created ? 'criado' : 'já existe'}`);
 }
 
-// Cria user (role player) + player, liga os dois e coloca o player no team.
 async function upsertPlayer(client, team, teamIndex, teamId, n, passwordHash) {
   const login = `player_${team.slug}_${n + 1}`;
   const name = playerName(teamIndex, n);
@@ -269,18 +256,14 @@ async function main() {
       categoryIdByName[category.name] = await upsertCategory(client, category);
     }
 
-    console.log('Cadastrando championships...');
-    const championshipByName = {};
-    for (const championship of championships) {
-      const categoryId = categoryIdByName[championship.categoryName];
-      if (!categoryId) {
-        throw new Error(
-          `Category "${championship.categoryName}" não encontrada para o championship "${championship.name}"`,
-        );
-      }
-      const id = await upsertChampionship(client, championship, categoryId);
-      championshipByName[championship.name] = { id, categoryId };
+    console.log('Cadastrando championship...');
+    const categoryId = categoryIdByName[championship.categoryName];
+    if (!categoryId) {
+      throw new Error(
+        `Category "${championship.categoryName}" não encontrada para o championship "${championship.name}"`,
+      );
     }
+    const championshipId = await upsertChampionship(client, championship, categoryId);
 
     console.log('Cadastrando admin...');
     const admin = await upsertUser(client, adminUser, adminHash);
@@ -289,13 +272,7 @@ async function main() {
     console.log('Cadastrando teams, coachs e players...');
     let playersCreated = 0;
     for (const [teamIndex, team] of teams.entries()) {
-      const championship = championshipByName[team.championshipName];
-      if (!championship) {
-        throw new Error(
-          `Championship "${team.championshipName}" não encontrado para o team "${team.name}"`,
-        );
-      }
-      const teamId = await upsertTeam(client, team, admin.id, championship.id, championship.categoryId);
+      const teamId = await upsertTeam(client, team, admin.id, championshipId, categoryId);
       await upsertCoach(client, team, teamId, defaultHash);
 
       let created = 0;

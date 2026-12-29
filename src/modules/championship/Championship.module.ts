@@ -4,10 +4,13 @@ import { ChampionshipController } from './Championship.controller';
 import { ChampionshipService } from './Championship.service';
 import { Championship } from './entities/Championship.entity';
 import { ChampionshipKeys } from './entities/ChampionshipKeys.entity';
+import { Team } from 'src/modules/team/Team.entity';
 import { Sumula } from 'src/modules/sumula/entities/Sumula.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Championship, ChampionshipKeys, Sumula])],
+  imports: [
+    TypeOrmModule.forFeature([Championship, ChampionshipKeys, Sumula, Team]),
+  ],
   controllers: [ChampionshipController],
   providers: [ChampionshipService],
   exports: [ChampionshipService],

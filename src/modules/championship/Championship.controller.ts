@@ -43,6 +43,34 @@ export class ChampionshipController {
     });
   }
 
+  @Put(`${urlBase}/:id/teams/:teamId`)
+  @Roles(Role.Admin)
+  async enrollTeam(
+    @Param('id') id: string,
+    @Param('teamId') teamId: string,
+    @Request() req: any,
+  ): Promise<void> {
+    await this.championshipService.enrollTeam(
+      parseInt(id),
+      parseInt(teamId),
+      req.user.orgId,
+    );
+  }
+
+  @Delete(`${urlBase}/:id/teams/:teamId`)
+  @Roles(Role.Admin)
+  async unenrollTeam(
+    @Param('id') id: string,
+    @Param('teamId') teamId: string,
+    @Request() req: any,
+  ): Promise<void> {
+    await this.championshipService.unenrollTeam(
+      parseInt(id),
+      parseInt(teamId),
+      req.user.orgId,
+    );
+  }
+
   @Get(`${urlBase}/:id/start`)
   @Roles(Role.Admin)
   async start(@Param('id') id: string): Promise<any> {

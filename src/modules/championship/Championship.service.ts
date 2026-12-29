@@ -1,4 +1,8 @@
-import { Injectable, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  BadRequestException,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectConnection, InjectRepository } from '@nestjs/typeorm';
 import { Team } from 'src/modules/team/Team.entity';
 import { Connection, Repository } from 'typeorm';
@@ -18,6 +22,9 @@ export class ChampionshipService {
 
     @InjectRepository(Sumula)
     private readonly sumulaRepository: Repository<Sumula>,
+
+    @InjectRepository(Team)
+    private readonly teamRepository: Repository<Team>,
 
     @InjectConnection()
     private readonly connection: Connection,
@@ -67,6 +74,53 @@ export class ChampionshipService {
       relations: ['teams'],
     });
     return championship;
+  }
+
+  async enrollTeam(id: number, teamId: number, orgId?: number): Promise<void> {
+    const championship = await this.assertCanChangeTeam(id, teamId, orgId);
+    if (championship.teams.some((team) => team.id === teamId)) {
+      return;
+    }
+    await this.teamsRelation(id).add(teamId);
+  }
+
+  async unenrollTeam(
+    id: number,
+    teamId: number,
+    orgId?: number,
+  ): Promise<void> {
+    await this.assertCanChangeTeam(id, teamId, orgId);
+    await this.teamsRelation(id).remove(teamId);
+  }
+
+  private async assertCanChangeTeam(
+    id: number,
+    teamId: number,
+    orgId?: number,
+  ): Promise<Championship> {
+    const championship = await this.championshipRepository.findOne(id, {
+      relations: ['teams'],
+    });
+    if (!championship) {
+      throw new NotFoundException('Cannot change teams by #notFound');
+    }
+    if (championship.started) {
+      throw new BadRequestException('Cannot change teams by #alreadyStarted');
+    }
+    const team = await this.teamRepository.findOne(teamId, {
+      relations: ['orgs'],
+    });
+    if (!team || (orgId && !team.orgs.some((org) => org.id === orgId))) {
+      throw new NotFoundException('Cannot change teams by #teamNotFound');
+    }
+    return championship;
+  }
+
+  private teamsRelation(id: number) {
+    return this.championshipRepository
+      .createQueryBuilder()
+      .relation(Championship, 'teams')
+      .of(id);
   }
 
   async remove(id: string): Promise<any> {
