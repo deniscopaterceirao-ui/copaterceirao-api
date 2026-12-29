@@ -20,7 +20,8 @@
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "db:reset": "node scripts/db-reset.js",
     "seed": "node scripts/seed.js",
-    "db:fresh": "npm run db:reset && npm run seed"
+    "db:fresh": "npm run db:reset && npm run seed",
+    "deploy": "sh scripts/deploy.sh"
   },
   "dependencies": {
     "@nestjs/cli": "8.1.3",
