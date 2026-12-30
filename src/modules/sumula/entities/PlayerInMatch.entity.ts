@@ -34,7 +34,7 @@ export class PlayerInMatch {
   @Column()
   playerId: number;
 
-  @Column()
+  @Column({ default: 0 })
   infractions: number;
 
   @OneToMany(() => StatusGame, (SGP) => SGP.playerInMatch)

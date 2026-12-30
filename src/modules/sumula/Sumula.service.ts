@@ -237,6 +237,7 @@ export class SumulaService {
 
   async addingPlayerInMatch(id: string, payload: any): Promise<any> {
     const {
+      championshipId,
       championship: { category },
       teams,
     } = await this.sumulaRepository.findOne(id, {
@@ -264,7 +265,15 @@ export class SumulaService {
     const player = await this.playerRepository.findOne(payload.playerId, {
       relations: ['user', 'teams'],
     });
-    if (playerInMatch.infractions >= category.maxInfractionPerPlayer) {
+    const matchesInChampionship = await this.playerInMatchRepository.find({
+      relations: ['sumula'],
+      where: { playerId: player.id, sumula: { championshipId } },
+    });
+    const infractions = matchesInChampionship.reduce(
+      (total, match) => total + match.infractions,
+      0,
+    );
+    if (infractions >= category.maxInfractionPerPlayer) {
       throw new BadRequestException('MAXINFRACTIONS');
     }
     const playerTeamsIds = player.teams.map((t) => t.id);
